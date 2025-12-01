@@ -1,65 +1,128 @@
-import Image from "next/image";
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Trophy, Calendar, Users, ArrowRight, Flame } from "lucide-react"
+import { Leaderboard } from "@/components/leaderboard"
+import { FixtureList } from "@/components/fixture-list"
+import { SponsorBanner } from "@/components/sponsor-banner"
+import { FanTicker } from "@/components/fan-ticker"
+import { AnimatedHero } from "@/components/home/animated-hero"
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex min-h-screen flex-col bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+      {/* Fan Ticker - Mensajes de la Hinchada */}
+      <FanTicker />
+
+      {/* Hero Section - Ultra Dinámico con Framer Motion */}
+      <AnimatedHero />
+
+      {/* Sponsor Banner - Top Placement */}
+      <SponsorBanner placement="TOP" />
+
+      {/* Leaderboard Section */}
+      <section id="leaderboard" className="py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-6 text-center mb-12">
+            <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-gradient-to-r from-unc-red via-unc-fire to-unc-orange text-white font-bold">
+              <Trophy className="h-5 w-5" />
+              Clasificación Oficial
+            </div>
+            <h2 className="text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl bg-gradient-to-r from-white via-yellow-200 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg">
+              Tabla General
+            </h2>
+            <p className="max-w-[700px] text-gray-300 md:text-xl/relaxed font-medium">
+              Puntaje acumulado de todas las competencias deportivas.
+            </p>
+          </div>
+          <Leaderboard />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Stats Cards */}
+      <section className="py-20 bg-gradient-to-br from-gray-800 via-gray-900 to-black relative overflow-hidden">
+        {/* Efectos de fondo */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-unc-fire rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-unc-orange rounded-full blur-3xl"></div>
         </div>
-      </main>
-    </div>
-  );
+
+        <div className="container px-4 md:px-6 relative z-10">
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Card 1 */}
+            <Card className="group hover:shadow-2xl hover:shadow-unc-red/20 transition-all duration-300 border-2 border-transparent hover:border-unc-red bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-unc-red/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <CardContent className="p-8 flex flex-col items-center text-center space-y-4 relative z-10">
+                <div className="p-5 rounded-full bg-gradient-to-br from-unc-red to-unc-fire group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                  <Trophy className="h-10 w-10 text-white" />
+                </div>
+                <h3 className="text-2xl font-black text-white">8 Deportes</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Futsal, Volley, Handball, Básquet y más. Modalidades masculinas y femeninas.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Card 2 */}
+            <Card className="group hover:shadow-2xl hover:shadow-unc-orange/20 transition-all duration-300 border-2 border-transparent hover:border-unc-orange bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-unc-orange/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <CardContent className="p-8 flex flex-col items-center text-center space-y-4 relative z-10">
+                <div className="p-5 rounded-full bg-gradient-to-br from-unc-fire to-unc-orange group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                  <Users className="h-10 w-10 text-white" />
+                </div>
+                <h3 className="text-2xl font-black text-white">12 Facultades</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Todas las carreras de la UNC compitiendo por la gloria y la Copa Challenger.
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Card 3 */}
+            <Card className="group hover:shadow-2xl hover:shadow-yellow-500/20 transition-all duration-300 border-2 border-transparent hover:border-yellow-500 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <CardContent className="p-8 flex flex-col items-center text-center space-y-4 relative z-10">
+                <div className="p-5 rounded-full bg-gradient-to-br from-unc-orange to-unc-yellow group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                  <Calendar className="h-10 w-10 text-white" />
+                </div>
+                <h3 className="text-2xl font-black text-white">1 Semana de Juego</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Una semana intensa de competencia. Finales emocionantes y premios increíbles.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Fixture List Section */}
+      <section className="py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-6 text-center mb-12">
+            <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-gradient-to-r from-unc-fire via-unc-orange to-unc-yellow text-white font-bold">
+              <Flame className="h-5 w-5 animate-pulse" />
+              Próximos Partidos
+            </div>
+            <h2 className="text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl bg-gradient-to-r from-white via-orange-200 to-orange-400 bg-clip-text text-transparent drop-shadow-lg">
+              Partidos de Hoy
+            </h2>
+            <p className="max-w-[700px] text-gray-300 md:text-xl/relaxed font-medium">
+              No te pierdas ningún encuentro. Vení a alentar a tu equipo.
+            </p>
+          </div>
+          <FixtureList />
+          <div className="flex justify-center mt-10">
+            <Link href="/fixture">
+              <Button variant="outline" size="lg" className="gap-2 bg-white/5 border-2 border-white/20 text-white hover:bg-white/10 hover:border-white/40 backdrop-blur-sm font-bold px-8 py-6 group">
+                Ver Calendario Completo
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Sponsor Banner - Footer Placement */}
+      <SponsorBanner placement="FOOTER" />
+    </main>
+  )
 }

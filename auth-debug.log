@@ -1,0 +1,192 @@
+[2025-11-28T14:57:02.824Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:57:03.091Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T14:57:09.996Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:57:10.080Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T14:57:11.471Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:57:11.556Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T14:57:25.348Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:57:25.427Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T14:57:36.977Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:57:37.048Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T14:59:28.850Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T14:59:28.928Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T15:01:56.439Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T15:01:56.508Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T16:43:30.135Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T16:43:30.223Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T18:17:26.546Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T18:17:26.651Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T18:31:47.841Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T18:31:47.919Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-11-28T18:31:55.995Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T18:31:56.066Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T19:17:05.382Z] [Authorize] Attempting login for: admin@copaunc.com
+[2025-11-28T19:17:05.522Z] [Authorize] Invalid password for: admin@copaunc.com
+[2025-11-28T19:39:00.636Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T19:39:00.754Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T19:58:31.160Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T19:58:31.244Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:02:43.832Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:02:43.917Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-11-28T20:02:59.187Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:02:59.273Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:03:46.090Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:03:46.185Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:06:50.750Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:06:50.853Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:07:17.601Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:07:17.680Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:09:47.406Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T20:09:47.483Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T20:20:06.545Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:09.754Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:30.035Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:51.532Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:52.683Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:53.153Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:53.554Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:53.939Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:54.239Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:20:54.564Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:21:19.162Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:21:19.899Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:21:30.882Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:21:31.575Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:22:20.468Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:22:21.320Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:00.608Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:01.311Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:20.196Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:20.986Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:28.148Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:23:41.565Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:24:04.149Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:24:09.595Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:24:10.496Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:24:15.679Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T20:24:17.469Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:05:30.569Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:06:49.730Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:11:07.670Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:11:07.671Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:11:47.757Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:11:47.758Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:12:21.977Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:12:21.980Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:12:32.615Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:12:32.616Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:18:33.898Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:18:33.899Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:18:37.043Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:18:37.044Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:18:44.988Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:18:44.989Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:18:49.561Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:18:49.562Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:29:54.498Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:29:54.499Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:29:54.535Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T21:30:05.791Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:30:05.792Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:30:05.796Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T21:30:19.002Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:30:19.002Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:30:19.011Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T21:30:25.445Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:30:25.446Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:30:25.452Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T21:30:34.615Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:30:34.616Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:30:34.621Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T21:30:41.015Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T21:30:41.015Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T21:30:41.021Z] [Authorize] Error: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique()` invocation in
+C:\Users\novac\OneDrive\Documentos\Antigravity\copa-unc\.next\dev\server\chunks\[root-of-the-server]__62f56bf7._.js:242:153
+
+  239 (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$server$2d$logger$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["logToFile"])(`[Authorize] Querying DB for: ${email}`);
+  240 // Add 5s timeout to DB query
+  241 const user = await Promise.race([
+→ 242     __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].user.findUnique(
+Value 'ORGANIZER' not found in enum 'UserRole'
+[2025-11-28T22:41:01.009Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T22:41:01.010Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-11-28T22:41:01.097Z] [Authorize] DB Query result: Found
+[2025-11-28T22:41:01.190Z] [Authorize] Login successful: admin@unc.edu.py (ADMIN)
+[2025-11-28T22:41:57.175Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T22:41:57.177Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T22:41:57.188Z] [Authorize] DB Query result: Found
+[2025-11-28T22:41:57.274Z] [Authorize] Login successful: organizador@copaunc.com (ORGANIZER)
+[2025-11-28T23:11:46.967Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-11-28T23:11:46.967Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-11-28T23:11:47.001Z] [Authorize] DB Query result: Not Found
+[2025-11-28T23:11:47.002Z] [Authorize] User not found: organizador@copaunc.com
+[2025-11-28T23:11:47.003Z] [Authorize] Error: Credenciales inválidas
+[2025-11-28T23:11:50.147Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T23:11:50.151Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-11-28T23:11:50.161Z] [Authorize] DB Query result: Found
+[2025-11-28T23:11:50.269Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-11-28T23:11:50.272Z] [Authorize] Error: Credenciales inválidas
+[2025-11-28T23:11:52.144Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T23:11:52.145Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-11-28T23:11:52.150Z] [Authorize] DB Query result: Found
+[2025-11-28T23:11:52.245Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-11-28T23:11:52.247Z] [Authorize] Error: Credenciales inválidas
+[2025-11-28T23:40:19.863Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T23:40:19.864Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-11-28T23:40:19.880Z] [Authorize] DB Query result: Found
+[2025-11-28T23:40:19.971Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-11-28T23:40:19.972Z] [Authorize] Error: Credenciales inválidas
+[2025-11-28T23:42:04.895Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-11-28T23:42:04.895Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-11-28T23:42:04.902Z] [Authorize] DB Query result: Found
+[2025-11-28T23:42:04.969Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2025-11-28T23:53:32.580Z] [Authorize] Attempting login for: admin@copaunc.com
+[2025-11-28T23:53:32.581Z] [Authorize] Querying DB for: admin@copaunc.com
+[2025-11-28T23:53:32.597Z] [Authorize] DB Query result: Found
+[2025-11-28T23:53:32.727Z] [Authorize] Invalid password for: admin@copaunc.com
+[2025-11-28T23:53:32.729Z] [Authorize] Error: Credenciales inválidas
+[2025-11-28T23:53:37.418Z] [Authorize] Attempting login for: admin@copaunc.com
+[2025-11-28T23:53:37.419Z] [Authorize] Querying DB for: admin@copaunc.com
+[2025-11-28T23:53:37.423Z] [Authorize] DB Query result: Found
+[2025-11-28T23:53:37.493Z] [Authorize] Login successful: admin@copaunc.com (ADMIN)

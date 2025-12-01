@@ -1,0 +1,262 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+// ============ ENUMS ============
+
+enum UserRole {
+  ADMIN
+  USER
+  SUPER_ADMIN
+  ORGANIZER
+}
+
+enum OrganizationType {
+  FACULTY    // Facultades (Ej: FACET, Medicina)
+  CAREER     // Carreras (Ej: Informática, Contaduría)
+  BRANCH     // Filiales (Ej: Filial Horqueta)
+}
+
+enum SportType {
+  TEAM_MATCH        // Deportes de equipo (Futsal, Volley, Handball)
+  INDIVIDUAL_EVENT  // Competencias individuales (Natación, Ajedrez, etc.)
+}
+
+enum MatchStage {
+  GROUP_STAGE
+  REPECHAJE     // Específico para grupos de 10/11 equipos
+  SEMI_FINAL
+  THIRD_PLACE
+  FINAL
+}
+
+enum MatchStatus {
+  PENDING
+  SCHEDULED
+  LIVE
+  FINISHED
+  CANCELLED
+}
+
+// ============ AUTHENTICATION ============
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?   // Hashed password
+  image         String?
+  role          UserRole  @default(USER)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+
+  @@map("users")
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("sessions")
+}
+
+model Sponsor {
+  id        String   @id @default(cuid())
+  name      String
+  logoUrl   String
+  linkUrl   String?
+  active    Boolean  @default(true)
+  placement String   @default("TOP") // TOP, FOOTER, POPUP
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FanMessage {
+  id        Int      @id @default(autoincrement())
+  author    String
+  text      String
+  amount    Decimal?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ============ CORE BUSINESS MODELS ============
+
+model Organization {
+  id        String           @id @default(cuid())
+  name      String           @unique
+  shortName String?
+  logoUrl   String?
+  type      OrganizationType
+  
+  // Puntos totales (calculados automáticamente)
+  totalPoints Int @default(0)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  individualResults IndividualResult[]
+  homeMatches       Match[]            @relation("HomeTeam")
+  visitorMatches    Match[]            @relation("VisitorTeam")
+  athletes          Athlete[]
+  generalScoreLogs  GeneralScoreLog[]
+
+  @@map("organizations")
+}
+
+model Sport {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  type        SportType
+  icon        String?   // Identificador del icono
+  description String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  matches Match[]
+
+  @@map("sports")
+}
+
+// Modelo Unificado de Partidos/Eventos (Core Logic Engine)
+model Match {
+  id             String      @id @default(cuid())
+  sportId        String
+  
+  // Información del Evento
+  date           DateTime
+  location       String?
+  groupName      String?     // Ej: "Grupo A", "Grupo B"
+  stage          MatchStage  @default(GROUP_STAGE)
+  status         MatchStatus @default(PENDING)
+
+  // Equipos (Opcionales para permitir creación automática de brackets vacíos)
+  homeTeamId     String?
+  visitorTeamId  String?
+  
+  // Resultados
+  homeScore      Int?
+  visitorScore   Int?
+  isWalkover     Boolean     @default(false)
+  
+  // Lógica de Transición (Recursividad)
+  winnerGoesToMatchId String?
+  winnerGoesToSlot    String?  // "HOME" o "VISITOR"
+  loserGoesToMatchId  String?
+  
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  // Relaciones
+  sport          Sport         @relation(fields: [sportId], references: [id], onDelete: Cascade)
+  homeTeam       Organization? @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  visitorTeam    Organization? @relation("VisitorTeam", fields: [visitorTeamId], references: [id])
+  
+  // Relaciones Recursivas (Next Match)
+  nextMatchWinner Match?       @relation("WinnerPath", fields: [winnerGoesToMatchId], references: [id])
+  nextMatchLoser  Match?       @relation("LoserPath", fields: [loserGoesToMatchId], references: [id])
+  
+  // Relaciones Inversas (Previous Match)
+  prevMatchesWinner Match[]    @relation("WinnerPath")
+  prevMatchesLoser  Match[]    @relation("LoserPath")
+
+  individualResults IndividualResult[]
+
+  @@map("matches")
+}
+
+// Resultados individuales (Para competencias individuales)
+model IndividualResult {
+  id             String @id @default(cuid())
+  matchId        String
+  organizationId String
+  athleteName    String
+  position       Int    // 1 = 1er lugar, 2 = 2do lugar, etc.
+  pointsAwarded  Int    // Puntos otorgados manualmente por el admin
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  match        Match        @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("individual_results")
+}
+
+model Athlete {
+  id             String @id @default(cuid())
+  name           String
+  organizationId String
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("athletes")
+}
+
+model GeneralScoreLog {
+  id             String   @id @default(cuid())
+  organizationId String
+  points         Int
+  reason         String   // Ej: "Campeón Futsal", "Oro Atletismo"
+  createdAt      DateTime @default(now())
+  
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("general_score_logs")
+}
