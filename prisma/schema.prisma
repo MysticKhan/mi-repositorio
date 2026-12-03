@@ -31,6 +31,12 @@ enum SportType {
   INDIVIDUAL_EVENT  // Competencias individuales (Natación, Ajedrez, etc.)
 }
 
+enum Gender {
+  MALE    // Masculino
+  FEMALE  // Femenino
+  MIXED   // Mixto (para eventos que no distinguen género)
+}
+
 enum MatchStage {
   GROUP_STAGE
   REPECHAJE     // Específico para grupos de 10/11 equipos
@@ -136,7 +142,7 @@ model Organization {
   id        String           @id @default(cuid())
   name      String           @unique
   shortName String?
-  logoUrl   String?
+  logoUrl   String?          @db.Text
   type      OrganizationType
   
   // Puntos totales (calculados automáticamente)
@@ -146,11 +152,15 @@ model Organization {
   updatedAt DateTime @updatedAt
 
   // Relaciones
-  individualResults IndividualResult[]
   homeMatches       Match[]            @relation("HomeTeam")
   visitorMatches    Match[]            @relation("VisitorTeam")
   athletes          Athlete[]
   generalScoreLogs  GeneralScoreLog[]
+  
+  // Medallas en competencias individuales
+  goldMedals        IndividualResult[] @relation("GoldMedals")
+  silverMedals      IndividualResult[] @relation("SilverMedals")
+  bronzeMedals      IndividualResult[] @relation("BronzeMedals")
 
   @@map("organizations")
 }
@@ -165,7 +175,8 @@ model Sport {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  matches Match[]
+  matches           Match[]
+  individualResults IndividualResult[]
 
   @@map("sports")
 }
@@ -212,27 +223,38 @@ model Match {
   prevMatchesWinner Match[]    @relation("WinnerPath")
   prevMatchesLoser  Match[]    @relation("LoserPath")
 
-  individualResults IndividualResult[]
-
   @@map("matches")
 }
 
-// Resultados individuales (Para competencias individuales)
+// Resultados individuales (Para competencias individuales - Podio)
 model IndividualResult {
-  id             String @id @default(cuid())
-  matchId        String
-  organizationId String
-  athleteName    String
-  position       Int    // 1 = 1er lugar, 2 = 2do lugar, etc.
-  pointsAwarded  Int    // Puntos otorgados manualmente por el admin
+  id        String @id @default(cuid())
+  sportId   String
+  eventName String? // Opcional: Para deportes con múltiples eventos (ej: 100m, 200m)
+  gender    Gender  @default(MIXED) // Categoría: Masculino, Femenino o Mixto
+  
+  // Podio (Gold, Silver, Bronze)
+  goldOrganizationId   String?
+  silverOrganizationId String?
+  bronzeOrganizationId String?
+  
+  // Nombres de los atletas ganadores
+  goldAthleteName   String?
+  silverAthleteName String?
+  bronzeAthleteName String?
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   // Relaciones
-  match        Match        @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sport             Sport         @relation(fields: [sportId], references: [id], onDelete: Cascade)
+  goldOrganization   Organization? @relation("GoldMedals", fields: [goldOrganizationId], references: [id])
+  silverOrganization Organization? @relation("SilverMedals", fields: [silverOrganizationId], references: [id])
+  bronzeOrganization Organization? @relation("BronzeMedals", fields: [bronzeOrganizationId], references: [id])
 
+  // 🔥 RESTRICCIÓN ÚNICA: Solo un podio por deporte + género
+  // Esto previene duplicados y permite usar upsert de forma segura
+  @@unique([sportId, gender])
   @@map("individual_results")
 }
 
@@ -259,4 +281,14 @@ model GeneralScoreLog {
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@map("general_score_logs")
+}
+
+model SystemSettings {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  
+  @@map("system_settings")
 }

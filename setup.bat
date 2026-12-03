@@ -1,45 +1,39 @@
 @echo off
-echo ==========================================
-echo    Configuracion Inicial - Copa UNC
-echo ==========================================
+echo ================================
+echo SETUP - Copa UNC 2025
+echo ================================
+echo.
+
+echo [1/3] Aplicando schema de base de datos...
+call npx prisma db push --accept-data-loss
+if errorlevel 1 goto error
 
 echo.
-echo Este script configura la base de datos por primera vez.
-echo Asegurate de haber configurado el archivo .env con tus credenciales de PostgreSQL.
-echo.
-pause
-
-echo.
-echo 1. Instalando dependencias...
-call npm install
-
-echo.
-echo 2. Generando Prisma Client...
+echo [2/3] Generando Prisma Client...
 call npx prisma generate
+if errorlevel 1 goto error
 
 echo.
-echo 3. Creando tablas en la base de datos...
-call npx prisma db push
+echo [3/3] Cargando datos iniciales...
+call npm run db:seed
+if errorlevel 1 goto error
 
 echo.
-echo 4. Poblando base de datos con datos iniciales...
-call npx prisma db seed
+echo ================================
+echo SETUP COMPLETADO EXITOSAMENTE
+echo ================================
+echo.
+echo Puedes iniciar el servidor con: npm run dev
+echo.
+goto end
 
+:error
 echo.
-echo ==========================================
-echo    Configuracion completada exitosamente
-echo ==========================================
-echo.
-echo  Usuario Admin creado:
-echo  - Email:    admin@copaunc.edu.py
-echo  - Password: admin123
-echo.
-echo  Datos creados:
-echo  - 11 Organizaciones (Facultades, Carreras, Filiales)
-echo  - 8 Deportes
-echo  - 2 Eventos de ejemplo
-echo.
-echo  Ejecuta 'start.bat' para iniciar la aplicacion.
-echo ==========================================
-echo.
+echo ================================
+echo ERROR EN EL SETUP
+echo ================================
+pause
+exit /b 1
+
+:end
 pause

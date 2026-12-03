@@ -4,161 +4,134 @@ import bcrypt from "bcryptjs"
 const prisma = new PrismaClient()
 
 async function main() {
-    console.log("🌱 Iniciando seed de la base de datos Copa UNC...")
+    console.log("🌱 Iniciando seed de la Copa UNC 2025 (Paraguay)...")
 
-    // 1. Crear usuario admin original (opcional, mantenemos por compatibilidad)
-    console.log("👤 Creando usuario administrador legacy...")
-    const hashedPassword = await bcrypt.hash("admin123", 10)
+    // ============================================================================
+    // 1. LIMPIAR BASE DE DATOS (Orden específico para evitar errores de llaves)
+    // ============================================================================
+    console.log("🗑️  Limpiando datos antiguos...")
 
-    const admin = await prisma.user.upsert({
-        where: { email: "admin@copaunc.com" },
-        update: {},
-        create: {
-            email: "admin@copaunc.com",
-            name: "Administrador Copa UNC",
-            password: hashedPassword,
-            role: "ADMIN",
-        },
-    })
-    console.log(`✓ Usuario admin creado: ${admin.email}`)
+    // Borramos primero los hijos (dependencias)
+    await prisma.generalScoreLog.deleteMany()
+    await prisma.individualResult.deleteMany()
+    await prisma.match.deleteMany()
 
-    // 2. Crear Organizaciones
-    console.log("\n🏛️  Creando organizaciones...")
+    // Borramos los catálogos padres
+    await prisma.sport.deleteMany()
+    await prisma.organization.deleteMany()
+    await prisma.user.deleteMany()
 
-    const organizations = [
-        // Bloque 1: Facultades Unificadas
-        { name: "Facultad de Ciencias Exactas y Tecnología", shortName: "FACET", type: "FACULTY" },
-        { name: "Facultad de Humanidades", shortName: "Humanidades", type: "FACULTY" },
-        { name: "Facultad de Medicina", shortName: "Medicina", type: "FACULTY" },
-        { name: "Facultad de Ciencias Agrarias", shortName: "Agrarias", type: "FACULTY" },
-        { name: "Facultad de Odontología", shortName: "Odontología", type: "FACULTY" },
+    console.log("✅ Base de datos limpia.")
 
-        // Bloque 2: Carreras Independientes (FCEA separado)
-        { name: "Carrera de Contaduría Pública", shortName: "Contaduría", type: "CAREER" },
-        { name: "Carrera de Administración", shortName: "Administración", type: "CAREER" },
-        { name: "Carrera de Comercio Exterior", shortName: "Comercial", type: "CAREER" },
-        { name: "Carrera de Informática", shortName: "Informática", type: "CAREER" },
+    // ============================================================================
+    // 2. CREAR ORGANIZACIONES (Facultades, Carreras y Filiales)
+    // ============================================================================
+    console.log("🏛️  Creando Facultades y Carreras...")
 
-        // Bloque 3: Filiales
-        { name: "Filial Horqueta", shortName: "Horqueta", type: "BRANCH" },
-        { name: "Filial Yby Yaú", shortName: "Yby Yaú", type: "BRANCH" },
+    const organizations = await Promise.all([
+        // --- FACULTADES (Compiten como bloque) ---
+        prisma.organization.create({ data: { name: "Facultad de Ciencias Exactas y Tecnológicas", shortName: "FACET", type: "FACULTY", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Facultad de Medicina", shortName: "Medicina", type: "FACULTY", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Facultad de Odontología", shortName: "Odontología", type: "FACULTY", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Facultad de Humanidades y Cs. de la Educación", shortName: "Humanidades", type: "FACULTY", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Facultad de Ciencias Agrarias", shortName: "Agrarias", type: "FACULTY", totalPoints: 0 } }),
+
+        // --- CARRERAS (De FCEA e Informática que compiten separadas) ---
+        // CORREGIDO: Ingeniería Informática
+        prisma.organization.create({ data: { name: "Ingeniería Informática", shortName: "Informática", type: "CAREER", totalPoints: 0 } }),
+
+        prisma.organization.create({ data: { name: "Licenciatura en Contaduría Pública", shortName: "Contaduría", type: "CAREER", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Licenciatura en Administración", shortName: "Administración", type: "CAREER", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Ingeniería Comercial", shortName: "Comercial", type: "CAREER", totalPoints: 0 } }),
+
+        // --- FILIALES (Compiten como unidad) ---
+        prisma.organization.create({ data: { name: "Filial Horqueta", shortName: "Horqueta", type: "BRANCH", totalPoints: 0 } }),
+        prisma.organization.create({ data: { name: "Filial Yby Yaú", shortName: "Yby Yaú", type: "BRANCH", totalPoints: 0 } }),
+    ])
+
+    console.log(`✅ ${organizations.length} organizaciones creadas.`)
+
+    // ============================================================================
+    // 3. CREAR DEPORTES (Según Art. 11 del Reglamento 2025)
+    // ============================================================================
+    console.log("🏆 Creando deportes oficiales...")
+
+    const sportsData = [
+        // --- COLECTIVOS (TEAM_MATCH) ---
+        { name: "Futsal FIFA", type: "TEAM_MATCH", icon: "⚽" },
+        { name: "Fútbol de Campo", type: "TEAM_MATCH", icon: "🏟️" },
+        { name: "Handball", type: "TEAM_MATCH", icon: "🤾" },
+        { name: "Voleibol", type: "TEAM_MATCH", icon: "🏐" },
+        { name: "Básquetbol", type: "TEAM_MATCH", icon: "🏀" },
+
+        // --- INDIVIDUALES (INDIVIDUAL_EVENT) ---
+        { name: "Natación", type: "INDIVIDUAL_EVENT", icon: "🏊" },
+        { name: "Ajedrez", type: "INDIVIDUAL_EVENT", icon: "♟️" },
+        { name: "Tenis de Mesa", type: "INDIVIDUAL_EVENT", icon: "🏓" },
+        // Separados según el reglamento PDF:
+        { name: "Carrera 100 metros", type: "INDIVIDUAL_EVENT", icon: "🏃" },
+        { name: "Salto Largo", type: "INDIVIDUAL_EVENT", icon: "👟" }
     ]
 
-    for (const org of organizations) {
-        const created = await prisma.organization.upsert({
-            where: { name: org.name },
-            update: {},
-            create: {
-                name: org.name,
-                shortName: org.shortName,
-                type: org.type as "FACULTY" | "CAREER" | "BRANCH",
-                totalPoints: 0,
-            },
-        })
-        console.log(`  ✓ ${created.shortName}`)
-    }
-
-    // 3. Crear Deportes
-    console.log("\n⚽ Creando deportes...")
-
-    const sports = [
-        // Deportes de Equipo
-        { name: "Futsal FIFA", type: "TEAM_MATCH", icon: "football" },
-        { name: "Volley", type: "TEAM_MATCH", icon: "volleyball" },
-        { name: "Handball", type: "TEAM_MATCH", icon: "handball" },
-
-        // Deportes Individuales
-        { name: "Natación", type: "INDIVIDUAL_EVENT", icon: "waves" },
-        { name: "Ajedrez", type: "INDIVIDUAL_EVENT", icon: "chess" },
-        { name: "Ping Pong", type: "INDIVIDUAL_EVENT", icon: "pingpong" },
-        { name: "Carrera 100 metros", type: "INDIVIDUAL_EVENT", icon: "running" },
-        { name: "Salto Largo", type: "INDIVIDUAL_EVENT", icon: "jump" },
-    ]
-
-    for (const sport of sports) {
-        const created = await prisma.sport.upsert({
-            where: { name: sport.name },
-            update: {},
-            create: {
+    for (const sport of sportsData) {
+        await prisma.sport.create({
+            data: {
                 name: sport.name,
-                type: sport.type as "TEAM_MATCH" | "INDIVIDUAL_EVENT",
-                icon: sport.icon,
-                description: `Competencia de ${sport.name}`,
-            },
+                // Usamos 'type' y los valores del ENUM que me confirmaste
+                type: sport.type as any,
+                // Descomenta la siguiente línea si agregaste el campo 'icon' a tu modelo Sport
+                // icon: sport.icon 
+            }
         })
-        console.log(`  ✓ ${created.name} (${sport.type})`)
     }
 
-    // 4. Crear algunos partidos de ejemplo
-    console.log("\n📅 Creando partidos de ejemplo...")
+    console.log(`✅ ${sportsData.length} deportes creados.`)
 
-    const futsal = await prisma.sport.findUnique({ where: { name: "Futsal FIFA" } })
-    const natacion = await prisma.sport.findUnique({ where: { name: "Natación" } })
+    // ============================================================================
+    // 4. CREAR USUARIOS ADMIN
+    // ============================================================================
+    console.log("👤 Creando usuarios administradores...")
 
-    if (futsal) {
-        const facet = await prisma.organization.findUnique({ where: { name: "Facultad de Ciencias Exactas y Tecnología" } })
-        const humanidades = await prisma.organization.findUnique({ where: { name: "Facultad de Humanidades" } })
+    const hashedPassword = await bcrypt.hash("unc2025", 10)
 
-        if (facet && humanidades) {
-            const match1 = await prisma.match.create({
-                data: {
-                    sportId: futsal.id,
-                    date: new Date("2024-09-20T14:00:00"),
-                    location: "Polideportivo UNC",
-                    groupName: "A",
-                    stage: "GROUP_STAGE",
-                    status: "PENDING",
-                    homeTeamId: facet.id,
-                    visitorTeamId: humanidades.id,
-                },
-            })
-            console.log(`  ✓ Partido: ${facet.shortName} vs ${humanidades.shortName}`)
+    // Super Admin (Tú - Acceso Total)
+    await prisma.user.create({
+        data: {
+            name: "Super Admin",
+            email: "admin@unc.edu.py",
+            password: hashedPassword,
+            role: "SUPER_ADMIN"
         }
-    }
-
-    if (natacion) {
-        const match2 = await prisma.match.create({
-            data: {
-                sportId: natacion.id,
-                date: new Date("2024-09-21T10:00:00"),
-                location: "Piscina Olímpica",
-                groupName: "Individual",
-                stage: "GROUP_STAGE",
-                status: "PENDING",
-                homeTeamId: null,
-                visitorTeamId: null,
-            },
-        })
-        console.log(`  ✓ Evento Individual: Natación`)
-    }
-
-    console.log("\n👤 Creando usuario administrador...")
-    const superHashedPassword = await bcrypt.hash("admin123", 10)
-
-    const existingAdmin = await prisma.user.findUnique({
-        where: { email: "admin@unc.edu.py" },
     })
 
-    if (!existingAdmin) {
-        await prisma.user.create({
-            data: {
-                name: "Super Admin",
-                email: "admin@unc.edu.py",
-                password: superHashedPassword,
-                role: "SUPER_ADMIN",
-            },
-        })
-        console.log("  ✓ Admin creado: admin@unc.edu.py / admin123")
-    } else {
-        console.log("  ✓ Admin ya existe")
-    }
+    // Organizador (Ej: Mesa de Entrada - Solo carga resultados)
+    await prisma.user.create({
+        data: {
+            name: "Mesa de Control",
+            email: "mesa@unc.edu.py",
+            password: hashedPassword,
+            role: "ORGANIZER"
+        }
+    })
 
-    console.log("\n✅ Seed completado exitosamente!")
+    console.log("✅ Usuarios creados.")
+
+    // ============================================================================
+    // RESUMEN FINAL
+    // ============================================================================
+    console.log("\n🎉 SEED COMPLETADO - COPA UNC 2025 🇵🇾")
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+    console.log(`📊 Datos cargados:`)
+    console.log(`   • Facultades/Carreras: ${organizations.length}`)
+    console.log(`   • Deportes Oficiales:  ${sportsData.length}`)
+    console.log(`   • Admin Principal:     admin@unc.edu.py`)
+    console.log(`   • Contraseña:          unc2025`)
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 }
 
 main()
     .catch((e) => {
-        console.error("❌ Error en seed:", e)
+        console.error("❌ Error fatal en el seed:", e)
         process.exit(1)
     })
     .finally(async () => {

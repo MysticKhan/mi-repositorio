@@ -1,5 +1,6 @@
 import { getOrganizations, deleteOrganization } from "@/app/actions/organizations"
 import { AddOrganizationForm } from "@/components/admin/add-organization-form"
+import { EditOrganizationDialog } from "@/components/admin/edit-organization-dialog"
 import {
     Table,
     TableBody,
@@ -95,19 +96,22 @@ async function OrganizationsTable() {
                                 <span className="text-xs text-muted-foreground ml-1">pts</span>
                             </TableCell>
                             <TableCell>
-                                <form action={async () => {
-                                    "use server"
-                                    await deleteOrganization(org.id)
-                                }}>
-                                    <Button
-                                        type="submit"
-                                        variant="ghost"
-                                        size="sm"
-                                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                                    >
-                                        <Trash2 className="h-4 w-4" />
-                                    </Button>
-                                </form>
+                                <div className="flex items-center gap-2">
+                                    <EditOrganizationDialog organization={org} />
+                                    <form action={async () => {
+                                        "use server"
+                                        await deleteOrganization(org.id)
+                                    }}>
+                                        <Button
+                                            type="submit"
+                                            variant="ghost"
+                                            size="sm"
+                                            className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </form>
+                                </div>
                             </TableCell>
                         </TableRow>
                     ))}

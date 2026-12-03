@@ -73,22 +73,32 @@ export function calculateTeamStats(teamId: string, matches: Match[]): TeamStats 
  * 5. Fair Play (Cards) - *Not fully implemented in Schema yet, placeholder*
  * 6. Random Draw - *Handled by random sort if all else equal*
  */
-export function sortTeams(teams: TeamStats[]): TeamStats[] {
+export function sortTeams<T extends TeamStats>(teams: T[]): T[] {
     return teams.sort((a, b) => {
-        // 1. Points
-        if (b.points !== a.points) return b.points - a.points
+        // Calculate averages (avoid division by zero)
+        const aMatches = a.matchesPlayed || 1
+        const bMatches = b.matchesPlayed || 1
 
-        // 2. Goal Difference
-        if (b.goalDiff !== a.goalDiff) return b.goalDiff - a.goalDiff
+        const aPointsAvg = a.points / aMatches
+        const bPointsAvg = b.points / bMatches
 
-        // 3. Goals For
-        if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor
+        const aGoalDiffAvg = a.goalDiff / aMatches
+        const bGoalDiffAvg = b.goalDiff / bMatches
 
-        // 4. Goals Against (Less is better)
+        const aGoalsForAvg = a.goalsFor / aMatches
+        const bGoalsForAvg = b.goalsFor / bMatches
+
+        // 1. Average Points
+        if (bPointsAvg !== aPointsAvg) return bPointsAvg - aPointsAvg
+
+        // 2. Average Goal Difference
+        if (bGoalDiffAvg !== aGoalDiffAvg) return bGoalDiffAvg - aGoalDiffAvg
+
+        // 3. Average Goals For
+        if (bGoalsForAvg !== aGoalsForAvg) return bGoalsForAvg - aGoalsForAvg
+
+        // 4. Goals Against (Less is better) - Total is fine as avg is implied by diff+for, but let's stick to totals or avg
         if (a.goalsAgainst !== b.goalsAgainst) return a.goalsAgainst - b.goalsAgainst
-
-        // 5. Fair Play (Cards) - Placeholder
-        // if (a.redCards !== b.redCards) return a.redCards - b.redCards
 
         // 6. Random (Stable sort otherwise)
         return 0

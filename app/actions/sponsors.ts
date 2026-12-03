@@ -24,7 +24,7 @@ const createSponsorSchema = z.object({
 export async function createSponsor(data: z.infer<typeof createSponsorSchema>) {
     console.log("[DEBUG] createSponsor called with:", data)
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         return { success: false, error: "No autorizado" }
     }
 
@@ -54,7 +54,7 @@ export async function createSponsor(data: z.infer<typeof createSponsorSchema>) {
 
 export async function updateSponsor(id: string, data: z.infer<typeof createSponsorSchema>) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         return { success: false, error: "No autorizado" }
     }
 
@@ -80,7 +80,7 @@ export async function updateSponsor(id: string, data: z.infer<typeof createSpons
 
 export async function toggleSponsor(id: string, active: boolean) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") return { success: false }
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false }
 
     try {
         await prisma.sponsor.update({
@@ -97,7 +97,7 @@ export async function toggleSponsor(id: string, active: boolean) {
 
 export async function deleteSponsor(id: string) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") return { success: false }
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false }
 
     try {
         await prisma.sponsor.delete({ where: { id } })

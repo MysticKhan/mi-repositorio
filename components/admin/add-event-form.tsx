@@ -59,6 +59,8 @@ const formSchema = z.object({
     stage: z.enum(["GROUP_STAGE", "REPECHAJE", "SEMI_FINAL", "THIRD_PLACE", "FINAL"]).default("GROUP_STAGE"),
     homeTeamId: z.string().optional(),
     visitorTeamId: z.string().optional(),
+    winnerGoesToMatchId: z.string().optional(),
+    winnerGoesToSlot: z.enum(["HOME", "VISITOR"]).optional()
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -66,9 +68,10 @@ type FormValues = z.infer<typeof formSchema>
 interface AddEventFormProps {
     sports: Sport[]
     organizations: Organization[]
+    matches: any[] // Using any for simplicity as Match type might need full relation types
 }
 
-export function AddEventForm({ sports, organizations }: AddEventFormProps) {
+export function AddEventForm({ sports, organizations, matches }: AddEventFormProps) {
     const [open, setOpen] = useState(false)
     const router = useRouter()
     const { toast } = useToast()
@@ -82,6 +85,16 @@ export function AddEventForm({ sports, organizations }: AddEventFormProps) {
             stage: "GROUP_STAGE",
         },
     })
+
+    const selectedSportId = form.watch("sportId")
+    const selectedStage = form.watch("stage")
+
+    // Filter potential target matches (must be same sport and later stage)
+    // Simple logic: just show all future matches of same sport for now
+    const targetMatches = matches?.filter(m =>
+        m.sportId === selectedSportId &&
+        m.id !== "new" // placeholder
+    ) || []
 
     async function onSubmit(values: FormValues) {
         try {
@@ -101,7 +114,9 @@ export function AddEventForm({ sports, organizations }: AddEventFormProps) {
                 location: values.location,
                 groupName: values.groupName,
                 stage: values.stage,
-                participantIds: participantIds
+                participantIds: participantIds,
+                winnerGoesToMatchId: values.winnerGoesToMatchId,
+                winnerGoesToSlot: values.winnerGoesToSlot
             })
 
             if (result.success) {
@@ -136,7 +151,7 @@ export function AddEventForm({ sports, organizations }: AddEventFormProps) {
                     Agregar Evento
                 </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle>Agregar Nuevo Evento</DialogTitle>
                     <DialogDescription>
@@ -159,11 +174,14 @@ export function AddEventForm({ sports, organizations }: AddEventFormProps) {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {sports.map((sport) => (
-                                                <SelectItem key={sport.id} value={sport.id}>
-                                                    {sport.name}
-                                                </SelectItem>
-                                            ))}
+                                            {sports
+                                                .filter(sport => sport.type !== 'INDIVIDUAL_EVENT')
+                                                .map((sport) => (
+                                                    <SelectItem key={sport.id} value={sport.id}>
+                                                        {sport.name}
+                                                    </SelectItem>
+                                                ))
+                                            }
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />
@@ -334,6 +352,60 @@ export function AddEventForm({ sports, organizations }: AddEventFormProps) {
                                 )}
                             />
                         </div>
+
+                        {/* Advanced Connection Logic */}
+                        {(selectedStage === "REPECHAJE" || selectedStage === "SEMI_FINAL") && (
+                            <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                                <h4 className="text-sm font-semibold mb-3 text-slate-700">Conexión de Fases (Opcional)</h4>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="winnerGoesToMatchId"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className="text-xs">El Ganador avanza a (Partido)</FormLabel>
+                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                    <FormControl>
+                                                        <SelectTrigger className="h-8 text-xs">
+                                                            <SelectValue placeholder="Seleccionar partido destino" />
+                                                        </SelectTrigger>
+                                                    </FormControl>
+                                                    <SelectContent>
+                                                        {targetMatches.map((m) => (
+                                                            <SelectItem key={m.id} value={m.id}>
+                                                                {m.stage} - {format(new Date(m.date), "dd/MM")}
+                                                            </SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="winnerGoesToSlot"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className="text-xs">En la posición de</FormLabel>
+                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                    <FormControl>
+                                                        <SelectTrigger className="h-8 text-xs">
+                                                            <SelectValue placeholder="Local / Visitante" />
+                                                        </SelectTrigger>
+                                                    </FormControl>
+                                                    <SelectContent>
+                                                        <SelectItem value="HOME">Local</SelectItem>
+                                                        <SelectItem value="VISITOR">Visitante</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                            </div>
+                        )}
 
                         <Button
                             type="submit"

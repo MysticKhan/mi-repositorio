@@ -30,7 +30,7 @@ export async function createMatchResult(data: CreateMatchResultInput) {
     console.log("createMatchResult started with data:", data)
     try {
         const session = await auth()
-        if (!session || session.user.role !== "ADMIN") {
+        if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
             return { success: false, error: "No autorizado" }
         }
 
@@ -59,7 +59,7 @@ export async function createIndividualResult(data: CreateIndividualResultInput) 
     console.log("createIndividualResult started with data:", data)
     try {
         const session = await auth()
-        if (!session || session.user.role !== "ADMIN") return { success: false, error: "No autorizado" }
+        if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false, error: "No autorizado" }
 
         const validatedData = createIndividualResultSchema.parse(data)
 
@@ -158,7 +158,7 @@ export async function getRecentResults() {
 export async function deleteResult(id: string, type: "MATCH" | "INDIVIDUAL") {
     try {
         const session = await auth()
-        if (!session || session.user.role !== "ADMIN") return { success: false, error: "No autorizado" }
+        if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false, error: "No autorizado" }
 
         if (type === "MATCH") {
             // For matches, we don't delete the match, we just reset the score and status?

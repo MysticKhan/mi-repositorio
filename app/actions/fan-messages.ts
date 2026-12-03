@@ -15,7 +15,7 @@ export async function createFanMessage(data: z.infer<typeof createMessageSchema>
     console.log("[DEBUG] createFanMessage called with:", data)
     const session = await auth()
 
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         console.log("[DEBUG] Unauthorized access attempt")
         return { success: false, error: "No autorizado" }
     }
@@ -48,7 +48,7 @@ export async function createFanMessage(data: z.infer<typeof createMessageSchema>
 
 export async function updateFanMessage(id: number, data: z.infer<typeof createMessageSchema>) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         return { success: false, error: "No autorizado" }
     }
 
@@ -76,7 +76,7 @@ export async function updateFanMessage(id: number, data: z.infer<typeof createMe
 
 export async function toggleFanMessage(id: number, active: boolean) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") return { success: false }
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false }
 
     try {
         await prisma.fanMessage.update({
@@ -93,7 +93,7 @@ export async function toggleFanMessage(id: number, active: boolean) {
 
 export async function deleteFanMessage(id: number) {
     const session = await auth()
-    if (!session || session.user.role !== "ADMIN") return { success: false }
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) return { success: false }
 
     try {
         await prisma.fanMessage.delete({ where: { id } })

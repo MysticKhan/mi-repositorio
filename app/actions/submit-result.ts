@@ -9,7 +9,8 @@ export async function processMatchResult(
     matchId: string,
     homeScore: number,
     visitorScore: number,
-    isWalkover: boolean = false
+    isWalkover: boolean = false,
+    walkoverWinnerId?: string
 ) {
     try {
         // 1. Get Match Info
@@ -18,31 +19,34 @@ export async function processMatchResult(
             include: { sport: true }
         })
 
-        if (!match) throw new Error("Match not found")
+        if (!match) {
+            return { success: false, error: "Match not found" }
+        }
 
         // 2. Apply W.O. Logic if needed
         let finalHomeScore = homeScore
         let finalVisitorScore = visitorScore
 
-        if (isWalkover) {
-            // Hardcoded W.O. scores based on sport type/name
-            // Assuming sport names are consistent or we use sport.type
+        if (isWalkover && walkoverWinnerId) {
+            // Get default W.O. score based on sport
             const sportName = match.sport.name.toLowerCase()
+            let woScore = 1 // Default
 
-            if (sportName.includes("futsal") || sportName.includes("futbol")) {
-                finalHomeScore = 2; finalVisitorScore = 0; // Example: Home wins by default? Logic needs to know WHO walked over.
-                // For simplicity, assuming the input scores reflect the winner, or we need a 'winnerId' param.
-                // User prompt said: "Fútsal/Fútbol: 2-0". Usually implies the winner gets 2-0.
-                // We will assume the admin inputs 2-0 manually or we set it here.
-                // Let's stick to the input scores but validate them if isWalkover is true?
-                // Or better: if isWalkover, we just set the status and let the admin set the score?
-                // User said: "Si isWalkover=true, asignar resultado automático".
-                // But we don't know who won.
-                // Let's assume the Admin sets the score to 2-0 and checks isWalkover.
-            } else if (sportName.includes("voley") || sportName.includes("basquet")) {
-                // 10-0
+            if (sportName.includes("futsal") || sportName.includes("fútbol")) {
+                woScore = 2
+            } else if (sportName.includes("volley") || sportName.includes("basket")) {
+                woScore = 10
             } else if (sportName.includes("handball")) {
-                // 5-0
+                woScore = 5
+            }
+
+            // Assign correct scores based on winner
+            if (walkoverWinnerId === match.homeTeamId) {
+                finalHomeScore = woScore
+                finalVisitorScore = 0
+            } else if (walkoverWinnerId === match.visitorTeamId) {
+                finalHomeScore = 0
+                finalVisitorScore = woScore
             }
         }
 
@@ -57,7 +61,7 @@ export async function processMatchResult(
             }
         })
 
-        // 4. Recursive Propagation (If this match feeds into another)
+        // 4. Recursive Propagation for WINNER (If this match feeds into another)
         if (updatedMatch.winnerGoesToMatchId) {
             const winnerId = finalHomeScore > finalVisitorScore ? updatedMatch.homeTeamId : updatedMatch.visitorTeamId
 
@@ -73,7 +77,36 @@ export async function processMatchResult(
             }
         }
 
-        // 5. Check for Group Stage Completion
+        // 5. Recursive Propagation for LOSER (Third Place match)
+        if (updatedMatch.loserGoesToMatchId) {
+            const loserId = finalHomeScore > finalVisitorScore ? updatedMatch.visitorTeamId : updatedMatch.homeTeamId
+
+            if (loserId) {
+                // Get the third place match to determine which slot to fill
+                const thirdPlaceMatch = await prisma.match.findUnique({
+                    where: { id: updatedMatch.loserGoesToMatchId }
+                })
+
+                if (thirdPlaceMatch) {
+                    // Fill the first available slot (HOME if empty, otherwise VISITOR)
+                    const updateData: any = {}
+                    if (!thirdPlaceMatch.homeTeamId) {
+                        updateData.homeTeamId = loserId
+                    } else if (!thirdPlaceMatch.visitorTeamId) {
+                        updateData.visitorTeamId = loserId
+                    }
+
+                    if (Object.keys(updateData).length > 0) {
+                        await prisma.match.update({
+                            where: { id: updatedMatch.loserGoesToMatchId },
+                            data: updateData
+                        })
+                    }
+                }
+            }
+        }
+
+        // 6. Check for Group Stage Completion
         if (updatedMatch.stage === MatchStage.GROUP_STAGE) {
             const pendingMatches = await prisma.match.count({
                 where: {
@@ -91,10 +124,11 @@ export async function processMatchResult(
 
         revalidatePath('/admin/results')
         revalidatePath('/fixture')
+        revalidatePath('/standings')
         return { success: true }
 
     } catch (error) {
         console.error("Error processing match result:", error)
-        return { error: "Failed to process result" }
+        return { success: false, error: "Failed to process result" }
     }
 }

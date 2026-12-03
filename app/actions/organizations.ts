@@ -30,7 +30,7 @@ export async function createOrganization(data: CreateOrganizationInput) {
             }
         }
 
-        if (session.user.role !== "ADMIN") {
+        if (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN") {
             return {
                 success: false,
                 error: "No autorizado. Solo los administradores pueden crear organizaciones.",
@@ -113,7 +113,7 @@ export async function deleteOrganization(id: string) {
     try {
         const session = await auth()
 
-        if (!session || session.user.role !== "ADMIN") {
+        if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
             return {
                 success: false,
                 error: "No autorizado",
@@ -138,3 +138,68 @@ export async function deleteOrganization(id: string) {
         }
     }
 }
+
+// Actualizar organización (solo ADMIN)
+export async function updateOrganization(id: string, data: CreateOrganizationInput) {
+    try {
+        const session = await auth()
+
+        if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
+            return {
+                success: false,
+                error: "No autorizado",
+            }
+        }
+
+        // Validar los datos
+        const validatedData = createOrganizationSchema.parse(data)
+
+        // Verificar que no exista otra organización con el mismo nombre
+        const existingOrg = await prisma.organization.findFirst({
+            where: {
+                name: validatedData.name,
+                NOT: { id }
+            },
+        })
+
+        if (existingOrg) {
+            return {
+                success: false,
+                error: "Ya existe otra organización con ese nombre.",
+            }
+        }
+
+        // Actualizar la organización
+        const organization = await prisma.organization.update({
+            where: { id },
+            data: {
+                name: validatedData.name,
+                shortName: validatedData.shortName || null,
+                logoUrl: validatedData.logoUrl || null,
+                type: validatedData.type,
+            },
+        })
+
+        revalidatePath("/admin/organizations")
+        revalidatePath("/")
+
+        return {
+            success: true,
+            data: organization,
+        }
+    } catch (error) {
+        if (error instanceof z.ZodError) {
+            return {
+                success: false,
+                error: error.errors[0].message,
+            }
+        }
+
+        console.error("Error al actualizar organización:", error)
+        return {
+            success: false,
+            error: "Error al actualizar la organización",
+        }
+    }
+}
+

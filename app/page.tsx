@@ -7,8 +7,31 @@ import { FixtureList } from "@/components/fixture-list"
 import { SponsorBanner } from "@/components/sponsor-banner"
 import { FanTicker } from "@/components/fan-ticker"
 import { AnimatedHero } from "@/components/home/animated-hero"
+import { HeroPodium } from "@/components/home/HeroPodium"
+import { getBracketVisibility } from "@/app/actions/settings"
+import { getSystemSettings } from "@/app/actions/toggle-podium"
+import prisma from "@/lib/prisma"
 
-export default function Home() {
+export default async function Home() {
+  const showBracket = await getBracketVisibility()
+  const settings = await getSystemSettings()
+
+  // Fetch TOP 3 organizations for podium if enabled
+  let topThree: any[] = []
+  if (settings?.showGeneralPodium) {
+    topThree = await prisma.organization.findMany({
+      orderBy: { totalPoints: 'desc' },
+      take: 3,
+      select: {
+        id: true,
+        name: true,
+        shortName: true,
+        logoUrl: true,
+        totalPoints: true
+      }
+    })
+  }
+
   return (
     <main className="flex min-h-screen flex-col bg-gradient-to-br from-gray-900 via-gray-800 to-black">
       {/* Fan Ticker - Mensajes de la Hinchada */}
@@ -16,6 +39,11 @@ export default function Home() {
 
       {/* Hero Section - Ultra Dinámico con Framer Motion */}
       <AnimatedHero />
+
+      {/* Hero Podium - TOP 3 Organizations (if enabled) */}
+      {settings?.showGeneralPodium && topThree.length >= 3 && (
+        <HeroPodium organizations={topThree as any} />
+      )}
 
       {/* Sponsor Banner - Top Placement */}
       <SponsorBanner placement="TOP" />
@@ -36,6 +64,22 @@ export default function Home() {
             </p>
           </div>
           <Leaderboard />
+          <div className="flex flex-col md:flex-row justify-center gap-4 mt-8">
+            <Link href="/standings">
+              <Button variant="outline" size="lg" className="gap-2 bg-white/5 border-2 border-white/20 text-white hover:bg-white/10 hover:border-white/40 backdrop-blur-sm font-bold px-8 py-6 group">
+                Ver Tabla de Posiciones
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+            {showBracket && (
+              <Link href="/bracket">
+                <Button size="lg" className="gap-2 bg-gradient-to-r from-unc-yellow via-unc-orange to-unc-fire hover:opacity-90 text-black font-black px-8 py-6 group shadow-xl shadow-unc-yellow/30 animate-pulse">
+                  🏆 VER LLAVES DE LA FASE FINAL
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 

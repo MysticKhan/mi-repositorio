@@ -13,13 +13,15 @@ const createEventSchema = z.object({
     location: z.string().min(3),
     participantIds: z.array(z.string()).optional(),
     groupName: z.string().optional(),
-    stage: z.nativeEnum(MatchStage).optional().default(MatchStage.GROUP_STAGE)
+    stage: z.nativeEnum(MatchStage).optional().default(MatchStage.GROUP_STAGE),
+    winnerGoesToMatchId: z.string().optional(),
+    winnerGoesToSlot: z.enum(["HOME", "VISITOR"]).optional()
 })
 
 export async function createFixtureEvent(data: z.infer<typeof createEventSchema>) {
     const session = await auth()
 
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         return { success: false, error: "No autorizado" }
     }
 
@@ -29,7 +31,7 @@ export async function createFixtureEvent(data: z.infer<typeof createEventSchema>
         return { success: false, error: "Datos inválidos" }
     }
 
-    const { sportId, date, location, participantIds, groupName, stage } = validatedFields.data
+    const { sportId, date, location, participantIds, groupName, stage, winnerGoesToMatchId, winnerGoesToSlot } = validatedFields.data
 
     try {
         // Determine Home and Visitor if provided
@@ -48,7 +50,9 @@ export async function createFixtureEvent(data: z.infer<typeof createEventSchema>
                 stage,
                 homeTeamId,
                 visitorTeamId,
-                status: MatchStatus.PENDING
+                status: MatchStatus.PENDING,
+                winnerGoesToMatchId,
+                winnerGoesToSlot
             }
         })
 
@@ -116,16 +120,37 @@ export async function getTodaysMatches() {
     }
 }
 
-export async function getFixtureEvents() {
+export async function getFixtureEvents(filters?: {
+    sportId?: string
+    stage?: string
+    group?: string
+}) {
     try {
+        // Build dynamic where clause based on filters
+        const whereClause: any = {}
+
+        if (filters?.sportId) {
+            whereClause.sportId = filters.sportId
+        }
+
+        if (filters?.stage) {
+            whereClause.stage = filters.stage
+        }
+
+        if (filters?.group) {
+            // Match full group name format "Grupo A", "Grupo B", etc.
+            whereClause.groupName = `Grupo ${filters.group}`
+        }
+
         const matches = await prisma.match.findMany({
+            where: whereClause,
             include: {
                 sport: true,
                 homeTeam: true,
                 visitorTeam: true
             },
             orderBy: {
-                date: 'desc'
+                date: 'asc' // Changed to ascending for chronological order
             }
         })
 
@@ -161,7 +186,7 @@ export async function getFixtureEvents() {
 export async function deleteFixtureEvent(id: string) {
     const session = await auth()
 
-    if (!session || session.user.role !== "ADMIN") {
+    if (!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN")) {
         return { success: false, error: "No autorizado" }
     }
 

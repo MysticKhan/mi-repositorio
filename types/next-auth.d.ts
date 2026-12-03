@@ -6,18 +6,18 @@ declare module "next-auth" {
             id: string
             email: string
             name?: string | null
-            role: "ADMIN" | "USER"
+            role: "ADMIN" | "USER" | "SUPER_ADMIN" | "ORGANIZER"
         }
     }
 
     interface User {
-        role: "ADMIN" | "USER"
+        role: "ADMIN" | "USER" | "SUPER_ADMIN" | "ORGANIZER"
     }
 }
 
 declare module "next-auth/jwt" {
     interface JWT {
         id: string
-        role: "ADMIN" | "USER"
+        role: "ADMIN" | "USER" | "SUPER_ADMIN" | "ORGANIZER"
     }
 }

@@ -13,7 +13,8 @@ import {
     LogOut,
     Home,
     Megaphone,
-    MessageSquare
+    MessageSquare,
+    Zap
 } from "lucide-react"
 import { logout } from "@/app/actions/auth"
 
@@ -34,9 +35,19 @@ const sidebarItems = [
         icon: Trophy
     },
     {
+        title: "Generador de Grupos",
+        href: "/admin/generator",
+        icon: Zap
+    },
+    {
         title: "Fixture",
         href: "/admin/fixtures",
         icon: Calendar
+    },
+    {
+        title: "Fase Final",
+        href: "/admin/finals",
+        icon: Trophy
     },
     {
         title: "Resultados",

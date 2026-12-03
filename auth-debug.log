@@ -190,3 +190,60 @@ Value 'ORGANIZER' not found in enum 'UserRole'
 [2025-11-28T23:53:37.419Z] [Authorize] Querying DB for: admin@copaunc.com
 [2025-11-28T23:53:37.423Z] [Authorize] DB Query result: Found
 [2025-11-28T23:53:37.493Z] [Authorize] Login successful: admin@copaunc.com (ADMIN)
+[2025-12-01T21:24:39.254Z] [Authorize] Attempting login for: admin@copaunc.com
+[2025-12-01T21:24:39.256Z] [Authorize] Querying DB for: admin@copaunc.com
+[2025-12-01T21:24:39.289Z] [Authorize] DB Query result: Found
+[2025-12-01T21:24:39.383Z] [Authorize] Login successful: admin@copaunc.com (ADMIN)
+[2025-12-01T22:06:54.845Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-12-01T22:06:54.846Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-12-01T22:06:54.858Z] [Authorize] DB Query result: Found
+[2025-12-01T22:06:54.981Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-12-01T22:06:54.982Z] [Authorize] Error: Credenciales inválidas
+[2025-12-01T22:07:05.780Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-12-01T22:07:05.781Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-12-01T22:07:05.785Z] [Authorize] DB Query result: Found
+[2025-12-01T22:07:05.861Z] [Authorize] Invalid password for: admin@unc.edu.py
+[2025-12-01T22:07:05.862Z] [Authorize] Error: Credenciales inválidas
+[2025-12-01T22:07:18.725Z] [Authorize] Attempting login for: admin@copaunc.edu.py
+[2025-12-01T22:07:18.726Z] [Authorize] Querying DB for: admin@copaunc.edu.py
+[2025-12-01T22:07:18.735Z] [Authorize] DB Query result: Not Found
+[2025-12-01T22:07:18.737Z] [Authorize] User not found: admin@copaunc.edu.py
+[2025-12-01T22:07:18.738Z] [Authorize] Error: Credenciales inválidas
+[2025-12-01T22:07:42.994Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-12-01T22:07:42.995Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-12-01T22:07:43.001Z] [Authorize] DB Query result: Found
+[2025-12-01T22:07:43.073Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2025-12-01T23:11:33.831Z] [Authorize] Attempting login for: organizador@copaunc.com
+[2025-12-01T23:11:33.835Z] [Authorize] Querying DB for: organizador@copaunc.com
+[2025-12-01T23:11:33.861Z] [Authorize] DB Query result: Not Found
+[2025-12-01T23:11:33.864Z] [Authorize] User not found: organizador@copaunc.com
+[2025-12-01T23:11:33.865Z] [Authorize] Error: Credenciales inválidas
+[2025-12-01T23:12:33.343Z] [Authorize] Attempting login for: mesa@unc.edu.py
+[2025-12-01T23:12:33.344Z] [Authorize] Querying DB for: mesa@unc.edu.py
+[2025-12-01T23:12:33.351Z] [Authorize] DB Query result: Found
+[2025-12-01T23:12:33.494Z] [Authorize] Login successful: mesa@unc.edu.py (ORGANIZER)
+[2025-12-01T23:14:47.338Z] [Authorize] Attempting login for: admin@copaunc.com
+[2025-12-01T23:14:47.339Z] [Authorize] Querying DB for: admin@copaunc.com
+[2025-12-01T23:14:47.353Z] [Authorize] DB Query result: Not Found
+[2025-12-01T23:14:47.354Z] [Authorize] User not found: admin@copaunc.com
+[2025-12-01T23:14:47.355Z] [Authorize] Error: Credenciales inválidas
+[2025-12-01T23:14:53.267Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-12-01T23:14:53.268Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-12-01T23:14:53.275Z] [Authorize] DB Query result: Found
+[2025-12-01T23:14:53.388Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2025-12-01T23:51:44.876Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2025-12-01T23:51:44.878Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2025-12-01T23:51:44.891Z] [Authorize] DB Query result: Found
+[2025-12-01T23:51:45.011Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2026-01-24T21:59:37.089Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2026-01-24T21:59:37.102Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2026-01-24T21:59:37.150Z] [Authorize] DB Query result: Found
+[2026-01-24T21:59:37.271Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2026-04-22T20:34:38.017Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2026-04-22T20:34:38.034Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2026-04-22T20:34:38.071Z] [Authorize] DB Query result: Found
+[2026-04-22T20:34:38.172Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)
+[2026-12-03T15:02:31.250Z] [Authorize] Attempting login for: admin@unc.edu.py
+[2026-12-03T15:02:31.252Z] [Authorize] Querying DB for: admin@unc.edu.py
+[2026-12-03T15:02:31.274Z] [Authorize] DB Query result: Found
+[2026-12-03T15:02:31.351Z] [Authorize] Login successful: admin@unc.edu.py (SUPER_ADMIN)

@@ -4,6 +4,7 @@ import { getFixtureEvents, deleteFixtureEvent } from "@/app/actions/fixtures"
 import { getSports } from "@/app/actions/sports"
 import { getOrganizations } from "@/app/actions/organizations"
 import { AddEventForm } from "@/components/admin/add-event-form"
+import { FixtureFilters } from "@/components/admin/fixture-filters"
 import {
     Table,
     TableBody,
@@ -18,7 +19,17 @@ import { Trash2, MapPin, Calendar, Clock } from "lucide-react"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 
-export default async function FixturesPage() {
+interface SearchParams {
+    sportId?: string
+    stage?: string
+    group?: string
+}
+
+export default async function FixturesPage({
+    searchParams
+}: {
+    searchParams: Promise<SearchParams>
+}) {
     const session = await auth()
 
     // Protección RBAC: Los Organizadores no pueden ver esta página
@@ -26,7 +37,17 @@ export default async function FixturesPage() {
         redirect("/admin/dashboard")
     }
 
-    const { data: matches } = await getFixtureEvents()
+    // Await searchParams in Next.js 16+
+    const params = await searchParams
+
+    // Apply filters from URL search params
+    const filters = {
+        sportId: params.sportId,
+        stage: params.stage,
+        group: params.group
+    }
+
+    const { data: matches } = await getFixtureEvents(filters)
     const { data: sports } = await getSports()
     const { data: organizations } = await getOrganizations()
 
@@ -42,8 +63,19 @@ export default async function FixturesPage() {
                 <AddEventForm
                     sports={sports || []}
                     organizations={organizations || []}
+                    matches={matches || []}
                 />
             </div>
+
+            {/* Filters */}
+            <FixtureFilters sports={sports || []} />
+
+            {/* Info Badge */}
+            {(params.sportId || params.stage || params.group) && (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span>Mostrando {matches?.length || 0} eventos filtrados</span>
+                </div>
+            )}
 
             <div className="rounded-md border bg-card">
                 <Table>
@@ -61,7 +93,9 @@ export default async function FixturesPage() {
                         {matches?.length === 0 ? (
                             <TableRow>
                                 <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
-                                    No hay eventos programados.
+                                    {(params.sportId || params.stage || params.group)
+                                        ? "No se encontraron eventos con los filtros aplicados."
+                                        : "No hay eventos programados."}
                                 </TableCell>
                             </TableRow>
                         ) : (
@@ -124,9 +158,9 @@ export default async function FixturesPage() {
                                 </TableRow>
                             ))
                         )}
-                    </TableBody >
-                </Table >
-            </div >
-        </div >
+                    </TableBody>
+                </Table>
+            </div>
+        </div>
     )
 }
