@@ -1,21 +1,36 @@
 import { PrismaClient } from "@prisma/client"
 import bcrypt from "bcryptjs"
 
-const prisma = new PrismaClient()
-
 async function main() {
-    const hashedPassword = await bcrypt.hash("123456", 10)
+    const email = process.env.RESET_EMAIL?.trim()
+    const password = process.env.RESET_NEW_PASSWORD
+    delete process.env.RESET_NEW_PASSWORD
+    if (!email || !password?.trim()) {
+        console.error("Faltan RESET_EMAIL o RESET_NEW_PASSWORD.")
+        process.exitCode = 2
+        return
+    }
+    if (bcrypt.truncates(password)) {
+        console.error("La contraseña supera el límite de 72 bytes de bcrypt.")
+        process.exitCode = 2
+        return
+    }
 
-    const user = await prisma.user.update({
-        where: { email: "organizador@copaunc.com" },
-        data: {
-            password: hashedPassword,
-        },
-    })
-
-    console.log(`Contraseña actualizada para: ${user.email}`)
+    const hashedPassword = await bcrypt.hash(password, 10)
+    const prisma = new PrismaClient()
+    try {
+        await prisma.user.update({
+            where: { email },
+            data: { password: hashedPassword },
+            select: { id: true },
+        })
+        console.log("Contraseña actualizada.")
+    } finally {
+        await prisma.$disconnect()
+    }
 }
 
-main()
-    .catch(e => console.error(e))
-    .finally(async () => await prisma.$disconnect())
+main().catch(() => {
+    console.error("Error al restablecer la contraseña.")
+    process.exitCode = 2
+})
