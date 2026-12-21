@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs"
 
 async function main() {
     const email = process.env.VERIFY_EMAIL?.trim()
-    const password = process.env.VERIFY_PASSWORD
+    const password = process.env.VERIFY_PASSWORD?.trim()
     delete process.env.VERIFY_PASSWORD
     if (!email || !password) {
         console.error("Faltan VERIFY_EMAIL o VERIFY_PASSWORD.")

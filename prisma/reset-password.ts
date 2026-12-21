@@ -10,6 +10,12 @@ async function main() {
         process.exitCode = 2
         return
     }
+    // El inicio de sesión recorta los extremos antes de comparar con bcrypt.
+    if (password !== password.trim()) {
+        console.error("La contraseña no puede empezar ni terminar con espacios.")
+        process.exitCode = 2
+        return
+    }
     if (bcrypt.truncates(password)) {
         console.error("La contraseña supera el límite de 72 bytes de bcrypt.")
         process.exitCode = 2
