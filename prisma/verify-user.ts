@@ -1,31 +1,31 @@
 import { PrismaClient } from "@prisma/client"
 import bcrypt from "bcryptjs"
 
-const prisma = new PrismaClient()
-
 async function main() {
-    const email = "organizador@copaunc.com"
-    const password = "Organizador123"
-
-    const user = await prisma.user.findUnique({ where: { email } })
-
-    if (!user) {
-        console.log("❌ Usuario no encontrado en la base de datos.")
+    const email = process.env.VERIFY_EMAIL?.trim()
+    const password = process.env.VERIFY_PASSWORD?.trim()
+    delete process.env.VERIFY_PASSWORD
+    if (!email || !password) {
+        console.error("Faltan VERIFY_EMAIL o VERIFY_PASSWORD.")
+        process.exitCode = 2
         return
     }
 
-    console.log(`✅ Usuario encontrado: ${user.email}`)
-    console.log(`   Rol: ${user.role}`)
-    console.log(`   Hash almacenado: ${user.password}`)
-
-    const isValid = await bcrypt.compare(password, user.password)
-    console.log(`\n🔐 Verificación de contraseña: ${isValid ? "CORRECTA" : "INCORRECTA"}`)
-
-    // Also test generating a new hash to see if it matches logic
-    const newHash = await bcrypt.hash(password, 10)
-    console.log(`   Nuevo hash generado (prueba): ${newHash}`)
+    const prisma = new PrismaClient()
+    try {
+        const user = await prisma.user.findUnique({
+            where: { email },
+            select: { password: true },
+        })
+        const valid = !!user?.password && await bcrypt.compare(password, user.password)
+        console.log(valid ? "Credenciales válidas." : "Credenciales inválidas.")
+        if (!valid) process.exitCode = 1
+    } finally {
+        await prisma.$disconnect()
+    }
 }
 
-main()
-    .catch(e => console.error(e))
-    .finally(async () => await prisma.$disconnect())
+main().catch(() => {
+    console.error("Error al verificar las credenciales.")
+    process.exitCode = 2
+})
